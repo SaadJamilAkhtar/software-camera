@@ -38,13 +38,17 @@ def hardware_cameras_suffice(required_distance, required_light, cameras):
     )
 
     for cell_d_min, cell_d_max in distance_cells:
+        relevant_cameras = [
+            ((d_min, d_max), (l_min, l_max))
+            for (d_min, d_max), (l_min, l_max) in normalized_cameras
+            if d_min <= cell_d_min and d_max >= cell_d_max
+        ]
+
         for cell_l_min, cell_l_max in light_cells:
             if not any(
-                d_min <= cell_d_min
-                and d_max >= cell_d_max
-                and l_min <= cell_l_min
+                l_min <= cell_l_min
                 and l_max >= cell_l_max
-                for (d_min, d_max), (l_min, l_max) in normalized_cameras
+                for _, (l_min, l_max) in relevant_cameras
             ):
                 return False
 
