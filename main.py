@@ -123,6 +123,79 @@ def main():
         False,
     )
 
+    test(
+        "One of the camera covers everything",
+        required_distance,
+        required_light,
+        [
+            ((1, 10), (1, 10)),
+            ((1, 5), (1, 4)),
+            ((1, 5), (1, 3)),
+            ((1, 2), (1, 10)),
+        ],
+        True,
+    )
+
+    test(
+        "one camera covers required region",
+        (3, 8),
+        (1, 4),
+        [
+            ((8, 3), (6, 1)),
+            ((8, 10), (4, 6)),
+            ((1, 3), (1, 4)),
+        ],
+        True,
+    )
+
+    test(
+        "point coverage False",
+        (22, 22),
+        (1, 1),
+        [
+            ((8, 3), (1, 6)),
+            ((8, 10), (4, 6)),
+            ((1, 3), (1, 4)),
+        ],
+        False,
+    )
+
+    test(
+        "point coverage True",
+        (2, 2),
+        (1, 1),
+        [
+            ((8, 3), (1, 6)),
+            ((8, 10), (4, 6)),
+            ((1, 3), (1, 4)),
+        ],
+        True,
+    )
+
+    test(
+        "line coverage False",
+        (18, 22),
+        (1, 1),
+        [
+            ((8, 3), (1, 6)),
+            ((8, 10), (4, 6)),
+            ((1, 3), (1, 4)),
+        ],
+        False,
+    )
+
+    test(
+        "line coverage True",
+        (2, 6),
+        (1, 1),
+        [
+            ((8, 3), (1, 6)),
+            ((8, 10), (4, 6)),
+            ((1, 3), (1, 4)),
+        ],
+        True,
+    )
+
 
 if __name__ == "__main__":
     main()
